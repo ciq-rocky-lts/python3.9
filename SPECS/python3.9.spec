@@ -17,7 +17,7 @@ URL: https://www.python.org/
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release:        2.4%{?dist}.2
+Release:        2.5%{?dist}.2
 License: Python
 
 
@@ -485,6 +485,18 @@ Patch479: python3.9-3.9.25-CVE-2026-4786.patch
 Patch480: python3.9-3.9.25-CVE-2026-6100.patch
 # CVE-2025-6069 — upstream backport
 Patch481: python3.9-3.9.25-CVE-2025-6069.patch
+# CVE-2026-11940
+Patch482: python3.9-3.9.25-CVE-2026-11940.patch
+# CVE-2026-19445
+Patch483: python3.9-3.9.25-CVE-2026-19445_p1.patch
+# CVE-2025-15366
+Patch484: python3.9-3.9.21-CVE-2025-15366.patch
+# CVE-2025-15367
+Patch485: python3.9-3.9.21-CVE-2025-15367.patch
+# CVE-2026-19553
+Patch486: python3.9-3.9.25-CVE-2026-19553_p1.patch
+# CVE-2026-15308
+Patch487: python3.9-3.9.25-CVE-2026-15308.patch
 
 # (New patches go here ^^^)
 #
@@ -1890,6 +1902,14 @@ CheckPython optimized
 # ======================================================
 
 %changelog
+* Wed Nov 25 2026 pmp <packager@ciq.com> - 3.9.21-2.5.2
+- Fix CVE-2026-11940
+- Fix CVE-2026-19445
+- Fix CVE-2025-15366
+- Fix CVE-2025-15367
+- Fix CVE-2026-19553
+- Fix CVE-2026-15308
+
 * Thu Jul 16 2026 Jason Rodriguez <jrodriguez@ciq.com> - 3.9.21-2.4.2
 - Fix CVE-2025-6069
 

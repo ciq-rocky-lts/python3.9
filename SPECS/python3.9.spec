@@ -17,7 +17,7 @@ URL: https://www.python.org/
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release: 1%{?dist}
+Release: 1.1%{?dist}
 License: Python
 
 
@@ -436,6 +436,30 @@ Patch415: 00415-cve-2023-27043-gh-102988-reject-malformed-addresses-in-email-par
 # Feeding the parser by too small chunks defers parsing to prevent
 # CVE-2023-52425. Future versions of Expat may be more reactive.
 Patch422: 00422-fix-tests-for-xmlpullparser-with-expat-2-6-0.patch
+# CVE-2026-15308 - adapted from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/python3.9/-/raw/c9/SOURCES/00490-cve-2026-15308.patch (context lines adapted to the target tree)
+Patch423: 00490-cve-2026-15308.patch
+# CVE-2026-19445 - adapted from github.com: https://github.com/python/cpython/commit/d8717ed01717a9641686e6e6f83f0ab8af235e2c.patch (relative to the source it omits 14 changed lines)
+Patch424: 00499-cve-2026-19445-p1.patch
+# CVE-2026-11940 - adapted from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/python3.9/-/raw/c9/SOURCES/00492-cve-2026-11940.patch (relative to the source it adds 367 changed lines)
+Patch425: 00492-cve-2026-11940.patch
+# CVE-2026-19553 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/python3.9/-/raw/df946f898dc7a75ad0d97cff2a184a0e149e0816/SOURCES/00497-cve-2026-19553.patch (relative to the source it omits `+ @support.subTests("server_hostname", [None, ''])`; `+ def test_check_hostname_requires_server_hostname(self, server_hostname):`)
+Patch426: 00497-cve-2026-19553.patch
+# CVE-2025-15367 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/python3.9/-/raw/r9/SOURCES/00475-cve-2025-15367.patch (relative to the source it omits `+from test.support import control_characters_c0`; `+ for c0 in control_characters_c0():`)
+Patch427: 00475-cve-2025-15367.patch
+# CVE-2025-8194 - adapted from github.com: https://github.com/python/cpython/commit/7040aa54f14676938970e10c5f74ea93cd56aa38.patch (context lines adapted to the target tree)
+Patch428: 00498-cve-2025-8194.patch
+# CVE-2025-12084 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/python3.9/-/raw/r9/SOURCES/00471-cve-2025-12084.patch
+Patch429: 00471-cve-2025-12084.patch
+# CVE-2025-15366 - adapted from Rocky Linux: https://git.rockylinux.org/staging/rpms/python3.9/-/raw/r9/SOURCES/00474-cve-2025-15366.patch (relative to the source it omits `+ for c0 in support.control_characters_c0():`)
+Patch430: 00474-cve-2025-15366.patch
+# CVE-2026-1299 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/python3.9/-/raw/c9/SOURCES/00476-cve-2026-1299.patch
+Patch431: 00476-cve-2026-1299.patch
+# CVE-2026-4519 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/python3.9/-/raw/r9/SOURCES/00478-cve-2026-4519.patch
+Patch432: 00478-cve-2026-4519.patch
+# CVE-2026-6100 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/python3.9/-/raw/r9/SOURCES/00482-cve-2026-6100.patch
+Patch433: 00482-cve-2026-6100.patch
+# CVE-2026-4786 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/python3.9/-/raw/r9/SOURCES/00480-cve-2026-4786.patch
+Patch434: 00480-cve-2026-4786.patch
 
 # (New patches go here ^^^)
 #
@@ -1841,6 +1865,20 @@ CheckPython optimized
 # ======================================================
 
 %changelog
+* Fri Nov 20 2026 pmp <packager@ciq.com> - 3.9.21-1.1
+- Fix CVE-2026-15308
+- Fix CVE-2026-19445
+- Fix CVE-2026-11940
+- Fix CVE-2026-19553
+- Fix CVE-2025-15367
+- Fix CVE-2025-8194
+- Fix CVE-2025-12084
+- Fix CVE-2025-15366
+- Fix CVE-2026-1299
+- Fix CVE-2026-4519
+- Fix CVE-2026-6100
+- Fix CVE-2026-4786
+
 * Thu Dec 05 2024 Tomáš Hrnčiar <thrnciar@redhat.com> - 3.9.21-1
 - Update to 3.9.21
 - Security fix for CVE-2024-11168 and CVE-2024-9287

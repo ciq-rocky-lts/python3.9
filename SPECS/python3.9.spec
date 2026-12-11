@@ -17,7 +17,7 @@ URL: https://www.python.org/
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release: 1.1%{?dist}
+Release: 1.2%{?dist}
 License: Python
 
 
@@ -460,6 +460,8 @@ Patch432: 00478-cve-2026-4519.patch
 Patch433: 00482-cve-2026-6100.patch
 # CVE-2026-4786 - verbatim from Rocky Linux: https://git.rockylinux.org/staging/rpms/python3.9/-/raw/r9/SOURCES/00480-cve-2026-4786.patch
 Patch434: 00480-cve-2026-4786.patch
+# CVE-2026-82049 - adapted from Rocky Linux: https://git.rockylinux.org/staging/src-rhel/rpms/python3.9/-/raw/c9/SOURCES/00505-cve-2026-82049.patch (context lines adapted to the target tree)
+Patch435: python3.9-3.9.25-CVE-2026-82049.patch
 
 # (New patches go here ^^^)
 #
@@ -1865,6 +1867,9 @@ CheckPython optimized
 # ======================================================
 
 %changelog
+* Fri Dec 11 2026 pmp <packager@ciq.com> - 3.9.21-1.2
+- Fix CVE-2026-82049
+
 * Fri Nov 20 2026 pmp <packager@ciq.com> - 3.9.21-1.1
 - Fix CVE-2026-15308
 - Fix CVE-2026-19445

@@ -17,7 +17,7 @@ URL: https://www.python.org/
 #global prerel ...
 %global upstream_version %{general_version}%{?prerel}
 Version: %{general_version}%{?prerel:~%{prerel}}
-Release:        2.5%{?dist}.2
+Release:        2.6%{?dist}.2
 License: Python
 
 
@@ -497,6 +497,8 @@ Patch485: python3.9-3.9.21-CVE-2025-15367.patch
 Patch486: python3.9-3.9.25-CVE-2026-19553_p1.patch
 # CVE-2026-15308
 Patch487: python3.9-3.9.25-CVE-2026-15308.patch
+# CVE-2026-82049 - verbatim from gitlab.com: https://gitlab.com/ctrl-iq/linux/rocky/lts/src/python3.9/-/raw/lts92-9/SOURCES/python3.9-3.9.25-CVE-2026-82049.patch
+Patch488: python3.9-3.9.25-CVE-2026-82049.patch
 
 # (New patches go here ^^^)
 #
@@ -1902,6 +1904,9 @@ CheckPython optimized
 # ======================================================
 
 %changelog
+* Fri Dec 11 2026 pmp <packager@ciq.com> - 3.9.21-2.6.2
+- Fix CVE-2026-82049
+
 * Wed Nov 25 2026 pmp <packager@ciq.com> - 3.9.21-2.5.2
 - Fix CVE-2026-11940
 - Fix CVE-2026-19445
